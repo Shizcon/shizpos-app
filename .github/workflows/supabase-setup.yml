@@ -1,0 +1,34 @@
+name: Apply ShizPOS Supabase setup SQL
+
+# Optional CI route for the one-time Supabase setup: applies
+# supabase/setup.sql (tables, Row Level Security policies, storage
+# bucket policies) to project "shizpos". The SQL is idempotent and
+# deletes nothing. The recommended route needs no secret at all:
+# paste the same SQL into the Supabase dashboard SQL Editor and Run.
+#
+# Required repo secret (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_DB_URL
+#   = Postgres connection string from Supabase dashboard ->
+#     Project Settings -> Database. Never commit it to the repo.
+#
+# Manual dispatch only — schema changes should never apply silently
+# on push.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apply-setup-sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply supabase/setup.sql
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret is not set. Either set it in repo Settings -> Secrets, or paste supabase/setup.sql into the Supabase dashboard SQL Editor and Run it there."
+            exit 1
+          fi
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f supabase/setup.sql
