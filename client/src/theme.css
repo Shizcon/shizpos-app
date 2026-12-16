@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --surface-alt: #edf1ec;
+  --text: #1c2420;
+  --dim: #5d6a62;
+  --border: #d9e0d7;
+  --accent: #166534;
+  --on-accent: #ffffff;
+  --saffron: #d97706;
+  --chili: #b91c1c;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101511;
+    --surface: #1a211b;
+    --surface-alt: #232b24;
+    --text: #eef2ee;
+    --dim: #9dab9f;
+    --border: #2e3a2f;
+    --accent: #4ade80;
+    --on-accent: #0b2413;
+    --saffron: #f59e0b;
+    --chili: #f87171;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Kitchen ticket perforation edge. */
+.ticket-edge {
+  background-image: radial-gradient(circle at 6px 6px, var(--bg) 5px, transparent 5.5px);
+  background-size: 16px 16px;
+  background-position: -2px 50%;
+}
