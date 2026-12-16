@@ -1,0 +1,8 @@
+{
+  "description": "ShizPOS — Restaurant ERP & QR Table Ordering: owner dashboard, QR table ordering, POS billing, kitchen display, inventory, staff, branches, promotions and reports, all from the restaurant's own records.",
+  "entry": "client/dist/index.html",
+  "name": "ShizPOS",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "restaurant-qr-step-1"
+}

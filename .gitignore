@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build + runtime internals (Muse preview only — not needed on GitHub)
+.space-build/
+.space-build-cvm/
+.harness/
+.bun-cache/
+app.db
+app.db-shm
+app.db-wal
+audits/
+client/dist/
+client/dist-cvm/
+server/dist/
+*.tsbuildinfo
+*.tsbuildinfo.client
+*.tsbuildinfo.server
+
+# Secrets — never commit real credentials. The Supabase anon/publishable
+# key in client/src/supabase.ts is public by design (access is controlled
+# by Row Level Security); the service_role key and database password are NOT.
+.env
+.env.*
+!.env.example
+*service-account*.json
